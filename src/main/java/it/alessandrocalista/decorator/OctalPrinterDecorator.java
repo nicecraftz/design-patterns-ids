@@ -7,10 +7,14 @@ public class OctalPrinterDecorator extends BaseDecorator {
 
     @Override
     public void execute(String toPrint) {
+        super.execute(toOctal(toPrint));
+    }
+
+    public String toOctal(String text) {
         StringBuilder sb = new StringBuilder();
-        for (char c : toPrint.toCharArray()) {
+        for (char c : text.toCharArray()) {
             sb.append(Long.toOctalString((int) c).toUpperCase()).append(" ");
         }
-        super.execute(sb.toString());
+        return sb.toString();
     }
 }

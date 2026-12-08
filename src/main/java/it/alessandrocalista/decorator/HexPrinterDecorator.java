@@ -7,10 +7,14 @@ public class HexPrinterDecorator extends BaseDecorator {
 
     @Override
     public void execute(String toPrint) {
+        super.execute(toHex(toPrint));
+    }
+
+    public String toHex(String text) {
         StringBuilder sb = new StringBuilder();
-        for (char c : toPrint.toCharArray()) {
+        for (char c : text.toCharArray()) {
             sb.append(Long.toHexString((int) c).toUpperCase()).append(" ");
         }
-        super.execute(sb.toString());
+        return sb.toString();
     }
 }
