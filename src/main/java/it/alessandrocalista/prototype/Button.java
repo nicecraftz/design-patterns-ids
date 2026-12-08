@@ -23,7 +23,7 @@ public final class Button implements UIComponent {
 
     @Override
     public void render() {
-        System.out.println("Rendered button");
+        System.out.println("Rendered button: " + hashCode());
     }
 
     @Override
